@@ -1,0 +1,14 @@
+{
+  "title": "Workshop: how it works",
+  "subtitle": "A page, a route table that checks every input, and data outside the repository",
+  "alt": "The Workshop page talks to a route table that checks every input and reads workshop.json and one folder per project.",
+  "columns": [
+    { "title": "Page", "nodes": [ { "id": "page", "title": "Page (lit-html)", "role": "component", "row": 1, "lines": ["projects, 3D view,", "PDF view, tables"] } ] },
+    { "title": "Server", "nodes": [ { "id": "routes", "title": "Route table", "role": "process", "row": 1, "lines": ["checks every input"] } ] },
+    { "title": "Stored on this PC", "nodes": [
+      { "id": "json", "title": "workshop.json", "role": "store", "row": 0, "lines": ["projects, plans, lists"] },
+      { "id": "files", "title": "project folders", "role": "store", "row": 2, "lines": ["3D model and files"] }
+    ] }
+  ],
+  "edges": [ { "from": "page", "to": "routes" }, { "from": "routes", "to": "json" }, { "from": "routes", "to": "files" } ]
+}

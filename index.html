@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Workshop: constructions to build and 3D print designs, with plans, parts, a 3D model with build steps and animations, and files.">
+<meta name="color-scheme" content="light dark">
+<title>Workshop</title>
+<script src="/shared/js/boot-prefs.js" data-lang="en" data-theme="system"></script>
+<link rel="stylesheet" href="/shared/design/ui-personal.css">
+<link rel="stylesheet" href="/shared/design/components-floorplan.css">
+<link rel="stylesheet" href="/shared/design/components-model3d.css">
+</head>
+<body>
+<div class="frame">
+  <header class="topbar">
+    <div class="brand"><span class="brand__mark" aria-hidden="true">⚒</span><div><h1 data-i18n="appName">Workshop</h1><p class="brand__sub" data-i18n="appSub">Things to build and print, and how they work</p></div></div>
+    <div class="topbar__actions"><label><span class="muted small" data-i18n="profile">Profile</span> <select id="profile-pick" class="select" aria-label="Profile" data-i18n-aria-label="profile"></select></label><span id="status" class="muted small" role="status" aria-live="polite"></span></div>
+  </header>
+  <main id="app" class="stack-lg"></main>
+</div>
+<script type="module" src="js/app.mjs"></script>
+<script type="module" src="/shared/js/suite-bar.mjs?app=workshop&header=x-workshop-app"></script>
+</body>
+</html>
