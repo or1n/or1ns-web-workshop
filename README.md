@@ -11,6 +11,7 @@
 ## What it does
 
 - Keeps what you want to build or print in one list, by kind and status.
+- Shows Blender renders and models of a project when the user data folder has a `3d-library` for it.
 - Shows each project in 3D: turn it, switch parts off, pull it apart and follow the build steps.
 - Plays animations of how a thing works.
 - Keeps warnings, plan, shopping list, cut list, documents and files with the design.

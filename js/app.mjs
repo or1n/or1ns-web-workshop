@@ -6,19 +6,22 @@ import { errorBanner } from "/shared/js/data-states.mjs";
 import { badge } from "/shared/js/parts.mjs";
 import { textOf } from "/shared/js/model-3d.mjs";
 import { modelViewer } from "/shared/js/model-viewer.mjs";
-import { call, profile, getProfiles } from "./api.mjs";
+import { libraryView } from "/shared/js/library-view.mjs";
+import { call, profile, getProfiles, libraryUrl } from "./api.mjs";
 import { projectView, STATE_TONE } from "./project-view.mjs";
 import { editForm, draftOf, bodyOf } from "./edit.mjs";
 import { t, lang } from "./i18n.mjs";
 
 const $ = (s) => /** @type {any} */ (document.querySelector(s));
 const say = (v) => textOf(v, lang());
-/** @type {{ list: any[], choices: any, data: any, edit: any, pdf: number, filter: { kind: string, state: string }, error: any, loading: boolean }} */
+/** @type {{ list: any[], choices: any, data: any, edit: any, pdf: number, filter: { kind: string, state: string }, error: any, loading: boolean, library?: boolean }} */
 const S = { list: [], choices: { kinds: [], states: [], categories: [] }, data: null, edit: null, pdf: 0, filter: { kind: "", state: "" }, error: null, loading: true };
 // The viewer keeps its own drawing inside this element, so redrawing the page does not reset the view.
 // Each project gets a fresh element: emptying one would break the drawing library's markers in it.
 let host = document.createElement("div");
 let viewer = null, shown = "";
+let library = null;   // the Blender renders of the open project
+const libraryFrom = { pictureUrl: libraryUrl, loadModel: async (name) => (await call("GET", `library/${name}`)).model };
 
 const fail = (e) => toast(t("failed", { what: e.message }), { tone: "bad" });
 const openId = () => location.hash.match(/^#p\/([a-z0-9-]+)$/)?.[1] ?? null;
@@ -31,6 +34,13 @@ async function load() {
       const data = await call("GET", `projects/${id}`);
       if (openId() !== id) return;
       S.data = data;
+      const entry = (await call("GET", "library").catch(() => ({ items: [] }))).items.find((i) => i.ref === id);
+      if (openId() !== id) return;
+      library?.destroy(); library = null; S.library = false;
+      if (entry) {
+        library = libraryView({ lang: lang(), labels: { turn: t("lib_turn"), loading: t("lib_loading"), failed: t("lib_failed"), views: t("lib_views"), picture: t("lib_picture"), measured: t("lib_measured"), maker: t("lib_maker"), estimated: t("lib_estimated") } });
+        library.show(entry, libraryFrom); S.library = true;
+      }
       if (shown !== id) { viewer?.destroy(); viewer = null; host = document.createElement("div"); S.pdf = 0; shown = ""; }
       if (data.hasModel && !viewer) {
         const { model } = await call("GET", `projects/${id}/model`);
@@ -90,7 +100,7 @@ function render() {
   const page = S.error ? errorBanner({ message: S.error.message, requestId: S.error.requestId, onRetry: load })
     : S.edit ? editForm({ draft: S.edit, choices: S.choices, render, onSave: save, onCancel: () => { S.edit = null; render(); }, onRemove: remove })
       : S.loading ? html`<p class="muted" role="status">${t("loading")}</p>`
-        : S.data ? projectView({ data: S.data, pdf: S.pdf, host, onPdf: (i) => { S.pdf = i; render(); }, onEdit: async () => { try { S.choices = await call("GET", "projects"); S.edit = draftOf(S.data.project); S.edit.fixedModel = S.data.hasModel && !S.data.project.parts3d.length; render(); } catch (e) { fail(e); } }, onPlan: (i, v) => tick("plan", i, "done", v), onHave: (i, v) => tick("bom", i, "have", v) })
+        : S.data ? projectView({ data: S.data, pdf: S.pdf, host, render3d: S.library ? library.el : null, onPdf: (i) => { S.pdf = i; render(); }, onEdit: async () => { try { S.choices = await call("GET", "projects"); S.edit = draftOf(S.data.project); S.edit.fixedModel = S.data.hasModel && !S.data.project.parts3d.length; render(); } catch (e) { fail(e); } }, onPlan: (i, v) => tick("plan", i, "done", v), onHave: (i, v) => tick("bom", i, "have", v) })
           : listView();
   draw(page, $("#app"));
 }

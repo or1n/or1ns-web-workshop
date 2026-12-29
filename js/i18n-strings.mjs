@@ -1,6 +1,7 @@
 // Workshop page strings, English and Dutch, keyed. The projects' own texts are stored per language by the server.
 export const STRINGS = {
   en: {
+    lib_render: "Render", lib_renderSub: "Made in Blender from the home plan and the design files.", lib_turn: "Turn it in 3D", lib_loading: "Loading the model", lib_failed: "The model could not be loaded", lib_views: "Views", lib_picture: "Render of {name}", lib_measured: "Sizes: measured", lib_maker: "Sizes: from the maker", lib_estimated: "Sizes: estimated",
     appName: "Workshop", appSub: "Things to build and print, and how they work", profile: "Profile",
     allProjects: "All projects", newProject: "New project", edit: "Edit", save: "Save", cancel: "Cancel", remove: "Remove project",
     removeText: "The project leaves the list; its folder is moved to trash, not deleted.", back: "Back to all projects",
@@ -34,6 +35,7 @@ export const STRINGS = {
     pictures: "Pictures", picturesSub: "Photos, renders and previews. Click one to see it full size.", folderTop: "Project files", folderCount: "{n} files",
   },
   nl: {
+    lib_render: "Weergave", lib_renderSub: "Gemaakt in Blender uit de plattegrond en de ontwerpbestanden.", lib_turn: "Draai in 3D", lib_loading: "Model laden", lib_failed: "Het model kon niet worden geladen", lib_views: "Aanzichten", lib_picture: "Weergave van {name}", lib_measured: "Maten: gemeten", lib_maker: "Maten: van de fabrikant", lib_estimated: "Maten: geschat",
     appName: "Werkplaats", appSub: "Dingen om te bouwen en te printen, en hoe ze werken", profile: "Profiel",
     allProjects: "Alle projecten", newProject: "Nieuw project", edit: "Bewerken", save: "Opslaan", cancel: "Annuleren", remove: "Project verwijderen",
     removeText: "Het project verdwijnt uit de lijst; de map gaat naar de prullenmap en wordt niet gewist.", back: "Terug naar alle projecten",

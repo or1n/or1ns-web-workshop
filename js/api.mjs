@@ -12,5 +12,6 @@ export async function call(method, path, body) {
   if (!r.ok) throw Object.assign(new Error(j.error || t("failed", { what: r.status })), { status: r.status, requestId: r.headers.get("x-request-id") || "" });
   return j;
 }
+export const libraryUrl = (name) => `api/library/${name}?${q()}`;
 export const fileUrl = (id, name, download = false) => `api/projects/${id}/files/${encodeURIComponent(name)}?${q()}${download ? "&download=1" : ""}`;
 export const getProfiles = () => fetch("api/profiles").then((r) => r.json()).then((j) => j.profiles);

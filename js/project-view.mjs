@@ -48,8 +48,8 @@ function picturesView(id, files) {
       <img src=${fileUrl(id, f.name)} alt=${say(f.label) || leaf(f.name)} width="240" loading="lazy" decoding="async"><span class="small muted">${leaf(f.name)}</span></a>`)}</div>`, i === 0))}</div>`, { sub: t("picturesSub") });
 }
 
-/** @param {{ data: { project: any, parts: any[], hasModel: boolean }, pdf: number, onPdf: (i: number) => void, onEdit: () => void, onPlan: (i: number, done: boolean) => void, onHave: (i: number, have: boolean) => void, host: any }} o */
-export function projectView({ data, pdf, onPdf, onEdit, onPlan, onHave, host }) {
+/** @param {{ data: { project: any, parts: any[], hasModel: boolean }, pdf: number, onPdf: (i: number) => void, onEdit: () => void, onPlan: (i: number, done: boolean) => void, onHave: (i: number, have: boolean) => void, host: any, render3d?: any }} o */
+export function projectView({ data, pdf, onPdf, onEdit, onPlan, onHave, host, render3d }) {
   const p = data.project, id = p.id;
   const pdfs = p.files.filter((f) => f.kind === "pdf").map((f) => ({ name: say(f.label) || f.name, url: fileUrl(id, f.name), download: fileUrl(id, f.name, true) }));
   const partRow = (r) => [say(r.name), r.count, sizeText(r.size), say(r.material)];
@@ -64,6 +64,7 @@ export function projectView({ data, pdf, onPdf, onEdit, onPlan, onHave, host }) 
       ${say(p.statusNote) ? html`<p><strong>${say(p.statusNote)}</strong></p>` : nothing}
       <p>${say(p.summary)}</p>`)}
     ${p.warnings.length ? tileView(t("warnings"), html`<ul class="callout callout--warn">${p.warnings.map((w) => html`<li>${say(w)}</li>`)}</ul>`, { sub: t("warningsSub") }) : nothing}
+    ${render3d ? tileView(t("lib_render"), render3d, { sub: t("lib_renderSub") }) : nothing}
     ${data.hasModel ? tileView(t("model"), host, { sub: t("modelSub") }) : nothing}
     ${pdfs.length ? tileView(t("documents"), pdfView({ files: pdfs, current: pdf, onPick: onPdf, labels: { pick: t("documents"), print: t("print"), download: t("download"), open: t("openTab"), hint: t("printHint") } }), { sub: t("documentsSub") }) : nothing}
     ${p.plan.length ? tileView(t("plan"), html`<ol>${p.plan.map((s, i) => html`<li><label class="check"><input type="checkbox" .checked=${s.done} @change=${(e) => onPlan(i, e.target.checked)}> ${say(s.text)}</label></li>`)}</ol>`, { sub: t("planSub") }) : nothing}
