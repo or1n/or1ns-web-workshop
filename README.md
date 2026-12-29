@@ -6,7 +6,7 @@
 
 [What it does](#what-it-does) · [Features](#features) · [How it is built](#how-it-is-built) · [Run](#run) · [Security](#security) · [Credits](#credits-and-licence)
 
-<img src="docs/screenshots/cabinet-3d.png" width="697" alt="A free-standing kitchen unit in the 3D view, with the parts list beside it">
+<img src="docs/screenshots/box-3d.png" width="697" alt="The example box with a hinged lid in the 3D view, with the parts list beside it">
 
 ## What it does
 
@@ -15,7 +15,7 @@
 - Plays animations of how a thing works.
 - Keeps warnings, plan, shopping list, cut list, documents and files with the design.
 
-Also called *Werkplaats* in Dutch. The screenshots are dark theme; the first project pictures are the author's own designs, none of them built or tested.
+Also called *Werkplaats* in Dutch. The screenshots are dark theme and show the made-up example profile.
 
 ## Features
 
@@ -26,6 +26,7 @@ Also called *Werkplaats* in Dutch. The screenshots are dark theme; the first pro
 | **Build steps** | One step at a time, with what is added and how. |
 | **Animations** | Moving parts slide and turn, with a caption that says what happens. |
 | **Documents** | Existing PDFs shown in the page, to print or download as they are. |
+| **Files and pictures** | Every file of a project, kept in its folders, with a picture gallery that opens folder by folder. |
 | **Lists** | Parts list, cut list and print list from the model; a shopping list to tick off. CSV export. |
 | **Your own projects** | Type one in, with boxes and cylinders that can slide or turn. |
 | **Example profile** | A fresh clone opens `demo`: a box with a hinged lid and a drawer crate, with example sizes. |
@@ -34,13 +35,13 @@ Also called *Werkplaats* in Dutch. The screenshots are dark theme; the first pro
 
 <img src="docs/screenshots/workshop.png" width="900" alt="The project list of the example profile with the suite menu on the left">
 
-### A latch with two variants
+### A lid that turns, animated
 
-<img src="docs/screenshots/latch-3d.png" width="697" alt="Two printed latch variants on a door frame in the 3D view">
+<img src="docs/screenshots/box-lid.png" width="697" alt="The lid of the example box halfway through its animation">
 
-### A flip-down door stop, animated
+### A drawer that slides, animated
 
-<img src="docs/screenshots/flip-stop-3d.png" width="697" alt="A printed flip-down block halfway through its animation">
+<img src="docs/screenshots/crate-drawer.png" width="697" alt="The drawer of the example crate pulled out in the animation">
 
 ### Build steps
 

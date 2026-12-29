@@ -30,6 +30,8 @@ export const STRINGS = {
     next: "Next step", time: "Time", partsToggle: "Parts", showAll: "All", showNone: "None", step: "Step {n} of {total}",
     cube: "View cube", cubeTop: "Top", cubeFront: "Front", cubeBack: "Back", cubeLeft: "Left", cubeRight: "Right",
     kind_pdf: "PDF", kind_printfile: "Print file", kind_cad: "Drawing or CAD", kind_source: "Model source", kind_image: "Picture", kind_doc: "Notes",
+    kind_photo: "Photo", kind_render: "Render", kind_script: "Script",
+    pictures: "Pictures", picturesSub: "Photos, renders and previews. Click one to see it full size.", folderTop: "Project files", folderCount: "{n} files",
   },
   nl: {
     appName: "Werkplaats", appSub: "Dingen om te bouwen en te printen, en hoe ze werken", profile: "Profiel",
@@ -61,5 +63,7 @@ export const STRINGS = {
     next: "Volgende stap", time: "Tijd", partsToggle: "Onderdelen", showAll: "Alles", showNone: "Niets", step: "Stap {n} van {total}",
     cube: "Aanzichtkubus", cubeTop: "Boven", cubeFront: "Voor", cubeBack: "Achter", cubeLeft: "Links", cubeRight: "Rechts",
     kind_pdf: "PDF", kind_printfile: "Printbestand", kind_cad: "Tekening of CAD", kind_source: "Modelbron", kind_image: "Afbeelding", kind_doc: "Notities",
+    kind_photo: "Foto", kind_render: "Render", kind_script: "Script",
+    pictures: "Afbeeldingen", picturesSub: "Foto's, renders en voorbeelden. Klik voor het volle formaat.", folderTop: "Projectbestanden", folderCount: "{n} bestanden",
   },
 };

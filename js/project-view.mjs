@@ -5,6 +5,7 @@ import { pdfView } from "/shared/js/pdf-view.mjs";
 import { textOf } from "/shared/js/model-3d.mjs";
 import { toCsv } from "/shared/js/csv.mjs";
 import { fileUrl } from "./api.mjs";
+import { byFolder, pictures } from "./files.mjs";
 import { t, lang } from "./i18n.mjs";
 
 export const STATE_TONE = { idea: "muted", planned: "info", building: "warn", done: "good", dropped: "muted" };
@@ -26,6 +27,25 @@ function table(title, sub, head, rows, name) {
       <thead><tr>${head.map((h) => html`<th scope="col">${h}</th>`)}</tr></thead>
       <tbody>${rows.map((r) => html`<tr>${r.map((c) => html`<td>${c}</td>`)}</tr>`)}</tbody></table></div>`,
   { sub, tools: name ? html`<button type="button" class="btn btn--sm btn--ghost" @click=${() => saveCsv(name, head, rows)}>${t("csv")}</button>` : "" });
+}
+
+const leaf = (name) => name.slice(name.lastIndexOf("/") + 1);
+/** A folder of the project that opens on demand, so hundreds of files and pictures are not all drawn and loaded at once. */
+const fold = (folder, count, body, open) => html`<details ?open=${open}><summary class="disclose">${folder || t("folderTop")} <span class="muted small">${t("folderCount").replace("{n}", count)}</span></summary>${body}</details>`;
+
+function filesView(id, files) {
+  const groups = byFolder(files);
+  return tileView(t("files"), html`<div class="stack">${groups.map(([folder, list]) => fold(folder, list.length, html`<div class="table-wrap table-wrap--all"><table class="table">
+      <thead><tr>${[t("item"), t("kind"), t("size"), ""].map((h) => html`<th scope="col">${h}</th>`)}</tr></thead>
+      <tbody>${list.map((f) => html`<tr><td>${say(f.label) || leaf(f.name)}</td><td>${t(`kind_${f.kind === "print" ? "printfile" : f.kind}`)}</td><td>${bytes(f.bytes)}</td>
+        <td><span class="cluster"><a class="btn btn--sm" href=${fileUrl(id, f.name)} target="_blank" rel="noopener">${t("open")}</a><a class="btn btn--sm btn--ghost" href=${fileUrl(id, f.name, true)} download=${leaf(f.name)}>${t("download")}</a></span></td></tr>`)}</tbody></table></div>`, !folder))}</div>`, { sub: t("filesSub") });
+}
+
+function picturesView(id, files) {
+  const groups = byFolder(pictures(files));
+  if (!groups.length) return nothing;
+  return tileView(t("pictures"), html`<div class="stack">${groups.map(([folder, list], i) => fold(folder, list.length, html`<div class="cluster">${list.map((f) => html`<a class="card-item" href=${fileUrl(id, f.name)} target="_blank" rel="noopener">
+      <img src=${fileUrl(id, f.name)} alt=${say(f.label) || leaf(f.name)} width="240" loading="lazy" decoding="async"><span class="small muted">${leaf(f.name)}</span></a>`)}</div>`, i === 0))}</div>`, { sub: t("picturesSub") });
 }
 
 /** @param {{ data: { project: any, parts: any[], hasModel: boolean }, pdf: number, onPdf: (i: number) => void, onEdit: () => void, onPlan: (i: number, done: boolean) => void, onHave: (i: number, have: boolean) => void, host: any }} o */
@@ -51,8 +71,6 @@ export function projectView({ data, pdf, onPdf, onEdit, onPlan, onHave, host }) 
     ${cut.length ? table(t("cutList"), t("cutSub"), head, cut.map(partRow), `${id}-cut.csv`) : nothing}
     ${prints.length ? table(t("printList"), t("printListSub"), head, prints.map(partRow), `${id}-print.csv`) : nothing}
     ${data.parts.length ? table(t("parts"), t("partsSub"), [...head, t("made")], data.parts.map((r) => [...partRow(r), MADE[r.made] ? t(MADE[r.made]) : ""]), `${id}-parts.csv`) : nothing}
-    ${p.files.length ? table(t("files"), t("filesSub"), [t("item"), t("kind"), t("size"), ""], p.files.map((f) => [
-      say(f.label) || f.name, t(`kind_${f.kind === "print" ? "printfile" : f.kind}`), bytes(f.bytes),
-      html`<span class="cluster"><a class="btn btn--sm" href=${fileUrl(id, f.name)} target="_blank" rel="noopener">${t("open")}</a><a class="btn btn--sm btn--ghost" href=${fileUrl(id, f.name, true)} download=${f.name}>${t("download")}</a></span>`,
-    ]), "") : nothing}`;
+    ${picturesView(id, p.files)}
+    ${p.files.length ? filesView(id, p.files) : nothing}`;
 }

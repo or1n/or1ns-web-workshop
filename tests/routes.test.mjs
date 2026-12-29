@@ -61,5 +61,10 @@ test("only a listed file is served, inline for a PDF, as a download on request",
   assert.match(r.headers.get("content-disposition"), /^inline/);
   assert.match((await call("GET", `/api/projects/${id}/files/plan.pdf?profile=main&download=1`)).headers.get("content-disposition"), /^attachment/);
   for (const bad of ["workshop.json", "..%2F..%2Fworkshop.json", "other.pdf"]) assert.notEqual((await call("GET", `/api/projects/${id}/files/${bad}?profile=main`)).status, 200, bad);
+  const deep = await store.addFile("main", id, source, "old/plan.pdf");
+  await store.mutate("main", (d) => { d.projects.find((p) => p.id === id).files.push({ ...deep, kind: "doc" }); });
+  const inFolder = await call("GET", `/api/projects/${id}/files/old%2Fplan.pdf?profile=main`);
+  assert.equal(inFolder.status, 200);
+  assert.match(inFolder.headers.get("content-disposition"), /filename="plan\.pdf"/);
   await assert.rejects(store.addFile("main", id, source, "..\\x.pdf"), /not allowed/);
 });
