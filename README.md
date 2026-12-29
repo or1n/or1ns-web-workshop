@@ -75,7 +75,7 @@ Report a problem privately through this repository's GitHub security advisories.
 
 ## Related
 
-**Personal suite:** [Home Inventory](https://github.com/or1n/or1ns-web-personal-home-inventory) · [Planner](https://github.com/or1n/or1ns-web-personal-planner) · [Tray](https://github.com/or1n/or1ns-web-personal-tray)
+**Personal suite:** [Home Inventory](https://github.com/or1n/or1ns-web-home-inventory) · [Planner](https://github.com/or1n/or1ns-web-planner) · [Tray](https://github.com/or1n/or1ns-web-personal-tray)
 
 [All repositories](https://github.com/or1n/or1ns-web-apps) · [Shared UI library](https://github.com/or1n/or1ns-web-shared)
 
