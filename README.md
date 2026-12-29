@@ -30,7 +30,7 @@ Also called *Werkplaats* in Dutch. The screenshots are dark theme and show the m
 | **Files and pictures** | Every file of a project, kept in its folders, with a picture gallery that opens folder by folder. |
 | **Lists** | Parts list, cut list and print list from the model; a shopping list to tick off. CSV export. |
 | **Your own projects** | Type one in, with boxes and cylinders that can slide or turn. |
-| **Example profile** | A fresh clone opens `demo`: a box with a hinged lid and a drawer crate, with example sizes. |
+| **Example profile** | A fresh clone opens `jane-doe`: a box with a hinged lid and a drawer crate, with example sizes. |
 
 ### The list
 
