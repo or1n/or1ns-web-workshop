@@ -2,8 +2,9 @@
 import { html, draw } from "/shared/js/view.mjs";
 import { ask } from "/shared/js/dialog.mjs";
 import { toast, initFeedback } from "/shared/js/feedback.mjs";
-import { errorBanner } from "/shared/js/data-states.mjs";
-import { badge } from "/shared/js/parts.mjs";
+import { errorBanner, emptyState, loadingState } from "/shared/js/data-states.mjs";
+import { badge, tileView } from "/shared/js/parts.mjs";
+import { matching } from "/shared/js/text.mjs";
 import { textOf } from "/shared/js/model-3d.mjs";
 import { modelViewer } from "/shared/js/model-viewer.mjs";
 import { libraryView } from "/shared/js/library-view.mjs";
@@ -14,8 +15,8 @@ import { t, lang } from "./i18n.mjs";
 
 const $ = (s) => /** @type {any} */ (document.querySelector(s));
 const say = (v) => textOf(v, lang());
-/** @type {{ list: any[], choices: any, data: any, edit: any, pdf: number, filter: { kind: string, state: string }, error: any, loading: boolean, library?: boolean }} */
-const S = { list: [], choices: { kinds: [], states: [], categories: [] }, data: null, edit: null, pdf: 0, filter: { kind: "", state: "" }, error: null, loading: true };
+/** @type {{ list: any[], choices: any, data: any, edit: any, pdf: number, filter: { kind: string, state: string, q: string }, error: any, loading: boolean, library?: boolean }} */
+const S = { list: [], choices: { kinds: [], states: [], categories: [] }, data: null, edit: null, pdf: 0, filter: { kind: "", state: "", q: "" }, error: null, loading: true };
 // The viewer keeps its own drawing inside this element, so redrawing the page does not reset the view.
 // Each project gets a fresh element: emptying one would break the drawing library's markers in it.
 let host = document.createElement("div");
@@ -86,20 +87,23 @@ async function newProject() {
 function listView() {
   const chips = (key, values, word) => html`<div class="cluster" role="group" aria-label=${t(key === "kind" ? "kind" : "state")}>
       ${["", ...values].map((v) => html`<button type="button" class="btn btn--sm" aria-pressed=${String(S.filter[key] === v)} @click=${() => { S.filter[key] = v; render(); }}>${v ? word(v) : t("all")}</button>`)}</div>`;
-  const rows = S.list.filter((p) => (!S.filter.kind || p.kind === S.filter.kind) && (!S.filter.state || p.state === S.filter.state));
-  return html`<div class="cluster">${chips("kind", S.choices.kinds, (v) => t(`kind_${v}`))}${chips("state", S.choices.states, (v) => t(`state_${v}`))}
+  const rows = matching(S.list.filter((p) => (!S.filter.kind || p.kind === S.filter.kind) && (!S.filter.state || p.state === S.filter.state)), S.filter.q, (p) => `${say(p.name)} ${say(p.summary)} ${t(`cat_${p.category}`)}`);
+  const clear = () => { S.filter = { kind: "", state: "", q: "" }; render(); };
+  return tileView(t("projects"), html`<div class="cluster">${chips("kind", S.choices.kinds, (v) => t(`kind_${v}`))}${chips("state", S.choices.states, (v) => t(`state_${v}`))}
+      <label class="field">${t("search")} <input class="input" type="search" maxlength="60" .value=${S.filter.q} @input=${(e) => { S.filter.q = e.target.value; render(); }}></label>
       <span class="cluster--push"></span><button type="button" class="btn btn--primary" @click=${newProject}>${t("newProject")}</button></div>
     ${rows.length ? html`<div class="auto-cols">${rows.map((p) => html`<article class="card-item">
-        <div class="card-item__head"><h2><a href="#p/${p.id}">${say(p.name)}</a></h2>${badge(t(`state_${p.state}`), STATE_TONE[p.state])}</div>
+        <div class="card-item__head"><h3><a href="#p/${p.id}">${say(p.name)}</a></h3>${badge(t(`state_${p.state}`), STATE_TONE[p.state])}</div>
         <p class="card-item__desc">${say(p.summary)}</p>
         <div class="card-item__foot"><span>${badge(t(`kind_${p.kind}`), "info")} ${badge(t(`cat_${p.category}`))}</span><a class="btn btn--sm" href="#p/${p.id}">${t("open")}</a></div></article>`)}</div>`
-      : html`<p class="muted">${t("noProjects")}</p>`}`;
+      : S.list.length ? emptyState({ kind: "filtered", what: t("projects").toLowerCase(), onClear: clear }) : emptyState({ what: t("projects").toLowerCase(), hint: t("noProjects") })}`,
+    { sub: html`${t("projectsSub")} · ${rows.length}/${S.list.length}` });
 }
 
 function render() {
   const page = S.error ? errorBanner({ message: S.error.message, requestId: S.error.requestId, onRetry: load })
     : S.edit ? editForm({ draft: S.edit, choices: S.choices, render, onSave: save, onCancel: () => { S.edit = null; render(); }, onRemove: remove })
-      : S.loading ? html`<p class="muted" role="status">${t("loading")}</p>`
+      : S.loading ? loadingState({ label: t("loading") })
         : S.data ? projectView({ data: S.data, pdf: S.pdf, host, render3d: S.library ? library.el : null, onPdf: (i) => { S.pdf = i; render(); }, onEdit: async () => { try { S.choices = await call("GET", "projects"); S.edit = draftOf(S.data.project); S.edit.fixedModel = S.data.hasModel && !S.data.project.parts3d.length; render(); } catch (e) { fail(e); } }, onPlan: (i, v) => tick("plan", i, "done", v), onHave: (i, v) => tick("bom", i, "have", v) })
           : listView();
   draw(page, $("#app"));
